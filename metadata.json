@@ -1,0 +1,6 @@
+{
+  "name": "PES BANK — Core Bank Management System",
+  "description": "Institutional Core Bank Management System (CBS) for branch operations, teller cash management, KYC onboarding, NEFT/RTGS Maker-Checker approvals, loan origination, and EOD reconciliation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

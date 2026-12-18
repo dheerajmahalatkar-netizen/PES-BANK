@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pes-forest: #062323;
+    --pes-forest-elevated: #082726;
+    --pes-forest-border: #1A4240;
+    --pes-arch-grey: #D9DBDA;
+    --pes-arch-grey-soft: #E8EAE9;
+    --pes-orange: #FF6B00;
+    --pes-orange-hover: #E05E00;
+    --pes-sage: #C7D0CE;
+    --pes-charcoal: #2B3635;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    background-color: #062323;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatSlowAlt {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes orbitDrift {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4px, -7px, 0) rotate(2deg);
+  }
+}
+
+@keyframes stageDepthIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translateZ(-28px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translateZ(0px) scale(1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-slow-alt {
+  animation: floatSlowAlt 7.2s ease-in-out infinite;
+}
+
+.animate-orbit-drift {
+  animation: orbitDrift 8s ease-in-out infinite;
+}
+
+.animate-stage-depth {
+  animation: stageDepthIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cbs-card-3d {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.cbs-card-3d:hover {
+  transform: perspective(900px) translateY(-2px) rotateX(1deg);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-slow-alt,
+  .animate-orbit-drift,
+  .animate-stage-depth {
+    animation: none !important;
+  }
+  .cbs-card-3d:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom scrollbar matching Deep Forest + Signal Orange */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #062323;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1D4A47;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B00;
+}
